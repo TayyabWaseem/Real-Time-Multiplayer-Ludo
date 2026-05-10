@@ -1,0 +1,176 @@
+/*
+=================================================================
+Purpose:
+This file holds the extra CSS needed by our refactored game
+components. We keep it separate so our original game.css can stay
+exactly in its older form without mixing in generated-board styles.
+=================================================================
+*/
+
+/* ---- ERROR BANNER ---- */
+.game-error-banner {
+  background: #ffebee;
+  border: 2px solid #c62828;
+  color: #7f0000;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---- GENERATED BOARD ---- */
+.board-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-board-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(15, var(--u));
+  grid-template-rows: repeat(15, var(--u));
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+  border: 4px solid #4e342e;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.game-cell {
+  border: 1px solid #d5d5d5;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.game-cell--track {
+  background: #ffffff;
+}
+
+.game-cell--safe {
+  background: #fff8cf;
+}
+
+.game-cell--safe::after {
+  content: "*";
+  position: absolute;
+  font-size: 18px;
+  color: #f9a825;
+  line-height: 1;
+}
+
+.game-cell--start {
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12);
+}
+
+.game-cell--yard-red {
+  background: #ef9a9a;
+}
+
+.game-cell--yard-blue {
+  background: #90caf9;
+}
+
+.game-cell--yard-green {
+  background: #a5d6a7;
+}
+
+.game-cell--yard-yellow {
+  background: #fff176;
+}
+
+.game-cell--home-red {
+  background: #ffcdd2;
+}
+
+.game-cell--home-blue {
+  background: #bbdefb;
+}
+
+.game-cell--home-green {
+  background: #c8e6c9;
+}
+
+.game-cell--home-yellow {
+  background: #fff9c4;
+}
+
+.game-cell--centre {
+  border: none;
+  background: transparent;
+}
+
+.game-centre {
+  position: absolute;
+  top: calc(6 * var(--u));
+  left: calc(6 * var(--u));
+  width: calc(3 * var(--u));
+  height: calc(3 * var(--u));
+  border: 2px solid #4e342e;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ---- TOKEN INTERACTION ---- */
+.token {
+  position: absolute;
+  z-index: 2;
+}
+
+.token:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.token--actionable {
+  box-shadow: 0 0 0 3px rgba(249, 168, 37, 0.55), 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.token--finished {
+  outline: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ---- MOVE PANEL ---- */
+.move-options {
+  margin-top: 10px;
+}
+
+/* ---- VICTORY OVERLAY ---- */
+.game-overlay-open {
+  display: flex;
+}
+
+.victory-card {
+  max-width: 420px;
+}
+
+.vc-trophy {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9a825;
+  color: #4e342e;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* ---- RESPONSIVE HELPERS ---- */
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .board-area {
+    order: -1;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+}
